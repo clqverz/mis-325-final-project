@@ -1,0 +1,12 @@
+{
+  "name": "PassPlan: CPA Exam Study Planner",
+  "short_name": "PassPlan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1f4f9",
+  "theme_color": "#2443c4",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

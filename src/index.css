@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-ground: #f1f4f9;
+  --color-ink: #131c33;
+  --color-soft: #55607a;
+  --color-line: #d9dfeb;
+  --color-brand: #2443c4;
+  --color-brand-tint: #e7ecfd;
+  --color-green: #14694a;
+  --color-green-tint: #dcf2e7;
+  --color-yellow: #7a5200;
+  --color-yellow-tint: #fdf0cd;
+  --color-red: #a3242b;
+  --color-red-tint: #fce4e4;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-ground text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-bold text-balance; }
+  button, [type='checkbox'], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-white p-4 sm:p-5; }
+  .btn, .btn-primary, .btn-quiet, .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 font-semibold disabled:opacity-50; }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand/90; }
+  .btn-quiet { @apply bg-brand-tint text-brand hover:bg-brand-tint/70; }
+  .btn-danger { @apply bg-red-tint text-red hover:bg-red-tint/70; }
+  .input { @apply block min-h-11 w-full rounded-xl border border-line bg-white px-3 text-base; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .hint { @apply mt-1 text-sm text-soft; }
+}
+
+dialog::backdrop { background: rgb(19 28 51 / 0.45); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar { transition: width 0.3s ease-out; }
+}
